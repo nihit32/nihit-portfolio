@@ -1889,7 +1889,7 @@
   }
 
   .heroTitle {
-    font-size: clamp(2.85rem, 11vw, 4.2rem);
+    font-size: clamp(3rem, 11.5vw, 4.35rem);
     line-height: 0.82;
   }
 
@@ -1925,7 +1925,7 @@
   }
 
   .heroPortrait {
-    width: min(78vw, 330px, 44svh);
+    width: min(67vw, 270px, 38svh);
   }
 
   .portraitFrame {
@@ -2260,7 +2260,11 @@
   }
 
   .heroTitle {
-    font-size: 2.75rem;
+    font-size: 3rem;
+  }
+
+  .heroPortrait {
+    width: min(67vw, 254px, 36svh);
   }
 
   .processVisual {
