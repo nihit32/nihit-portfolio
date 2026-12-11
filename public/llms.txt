@@ -1,0 +1,29 @@
+# Nihit Nigam
+
+Nihit Nigam is a Computer Science Engineering student at Lakshmi Narain College of Technology in Bhopal, India. He is pursuing a B.Tech from 2024 to 2028 and is interested in full-stack development, software development, UI/UX, and product-minded engineering.
+
+He is open to work, opportunities, collaborations, and professional connections. His portfolio presents his background, approach, projects, technical skills, credentials, and contact links.
+
+## Selected projects
+
+- Product Management Web App — responsive HTML, CSS, and JavaScript interface with CRUD operations, dynamic DOM rendering, and LocalStorage persistence.
+- DevTrack — React and Vite developer productivity dashboard; listed as in progress.
+- Two Leaves — responsive business website. [GitHub repository](https://github.com/nihit32/Two-leaves-responsive-web-by-Nihit)
+- Responsive portfolio project using GSAP.
+
+## Skills
+
+HTML, CSS, JavaScript, React.js, Java, SQL, MySQL, Object-Oriented Programming, Data Structures and Algorithms, Git, GitHub, and VS Code. Current learning interests include backend development, Node.js, and advanced React.
+
+## Education and credentials
+
+- B.Tech in Computer Science, Lakshmi Narain College of Technology, Bhopal, 2024–2028.
+- Java (Basic), HackerRank; Oracle Java Foundations.
+- 2-star Java and 1-star SQL badges on HackerRank; 30 LeetCode problems solved.
+
+## Profiles
+
+- [GitHub](https://github.com/nihit32)
+- [LinkedIn](https://www.linkedin.com/in/nihit-nigam)
+- [LeetCode](https://leetcode.com/u/nihitnigam1209/)
+- Email: [work.nihit17@gmail.com](mailto:work.nihit17@gmail.com)

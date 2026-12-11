@@ -1,0 +1,522 @@
+.portfolioContent {
+  opacity: 0;
+  transform: translate3d(0, 13px, 0);
+  transition: opacity 780ms ease, transform 900ms cubic-bezier(0.2, 0.7, 0.15, 1);
+}
+
+.portfolioContent[hidden] {
+  display: none;
+}
+
+.portfolioVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.bootScreen {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(12px, 3vh, 28px) clamp(13px, 3vw, 24px);
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 47%, rgba(38, 21, 13, 0.3), transparent 50%),
+    #080808;
+  color: #f5f1ea;
+  animation: bootAppear 520ms ease both;
+}
+
+.bootClosing {
+  pointer-events: none;
+  animation: bootExit 880ms cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+
+.bootGrid {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  opacity: 0.34;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+.bootGlow {
+  position: absolute;
+  z-index: -1;
+  top: 18%;
+  left: 50%;
+  width: min(76vw, 780px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 110, 45, 0.12), rgba(255, 99, 31, 0.035) 36%, transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.bootPanel {
+  width: min(100%, 760px);
+  max-height: 100%;
+  padding: clamp(18px, 3.2vw, 34px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(21, 21, 23, 0.93), rgba(10, 10, 12, 0.95));
+  box-shadow: 0 35px 120px rgba(0, 0, 0, 0.48), inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.bootTopline,
+.bootStatusText,
+.bootFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: #969696;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.bootTopline > span:first-child {
+  color: #f0ede8;
+}
+
+.bootTopline i,
+.soundIndicator {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #ff884d;
+  box-shadow: 0 0 14px rgba(255, 116, 57, 0.85);
+  vertical-align: 1px;
+}
+
+.bootTerminal {
+  margin-top: clamp(35px, 6vw, 64px);
+  padding: 19px 21px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.23);
+  color: #aaa9a5;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: clamp(9px, 1.35vw, 11px);
+  line-height: 1.9;
+}
+
+.bootTerminal p {
+  display: flex;
+  gap: 11px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.prompt {
+  flex: 0 0 auto;
+  color: #d7d1c8;
+}
+
+.prompt span {
+  padding-left: 5px;
+  color: #ff8950;
+}
+
+.bootTerminal b {
+  margin-left: auto;
+  color: #ffac76;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+}
+
+.terminalNoise {
+  color: rgba(255, 145, 83, 0.8);
+  letter-spacing: 0.075em;
+}
+
+.bootStatus {
+  margin-top: 29px;
+}
+
+.bootStatusText {
+  font-size: 8px;
+}
+
+.bootPercent {
+  margin-top: 7px;
+  color: #f7f2ea;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(44px, 9vw, 70px);
+  font-weight: 400;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.bootPercent i {
+  padding-left: 6px;
+  color: #ff884d;
+  font-size: 0.32em;
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+.bootProgressTrack {
+  height: 2px;
+  margin-top: 17px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.bootProgressTrack span,
+.scrollProgress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #d95324, #ff9a55 70%, #ffd18d);
+  box-shadow: 0 0 11px rgba(255, 112, 50, 0.72);
+}
+
+.bootCaption {
+  margin: 9px 0 0;
+  color: #787878;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.145em;
+}
+
+.headphoneNote {
+  margin: 7px 0 0;
+  color: #92908c;
+  font-size: 10px;
+  letter-spacing: 0.015em;
+}
+
+.welcomeArea {
+  min-height: 218px;
+  padding: clamp(38px, 6vw, 58px) 0 27px;
+}
+
+.bootEyebrow {
+  margin: 0 0 15px;
+  color: #ff9b65;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.welcomeArea h1 {
+  margin: 0;
+  color: #f4f0e9;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.91;
+}
+
+.welcomeArea h1 em {
+  color: #ff985e;
+  font-weight: 400;
+}
+
+.welcomeArea > p:not(.bootEyebrow) {
+  margin: 15px 0 0;
+  color: #a5a2a0;
+  font-size: 13px;
+}
+
+.enterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  min-width: 205px;
+  min-height: 49px;
+  margin-top: 21px;
+  padding: 0 19px;
+  border: 1px solid rgba(255, 157, 99, 0.5);
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(255, 130, 68, 0.2), rgba(255, 130, 68, 0.075));
+  color: #fff6ed;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(243, 93, 34, 0.1), inset 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
+}
+
+.enterButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: rgba(255, 130, 68, 0.25);
+  box-shadow: 0 0 35px rgba(243, 93, 34, 0.21), inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.enterButton:disabled {
+  opacity: 0;
+  cursor: default;
+}
+
+.enterButton span {
+  font-size: 17px;
+}
+
+.bootFooter {
+  min-height: 35px;
+  padding-top: 19px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 8px;
+}
+
+.bootSound,
+.soundToggle {
+  padding: 8px 0 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #d4d0c9;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+}
+
+.bootSound .soundIndicator,
+.soundToggle .soundIndicator {
+  width: 5px;
+  height: 5px;
+}
+
+.bootCorner {
+  position: absolute;
+  right: 27px;
+  bottom: 21px;
+  color: #636363;
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.scrollProgress {
+  position: fixed;
+  z-index: 1001;
+  inset: 0 0 auto;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scrollProgress span {
+  transform: scaleX(0);
+}
+
+.soundToggle {
+  position: fixed;
+  z-index: 1000;
+  right: clamp(13px, 2.2vw, 32px);
+  bottom: clamp(13px, 2.2vw, 24px);
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  background: rgba(11, 11, 13, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.soundToggle:hover,
+.bootSound:hover {
+  color: #ffb17e;
+}
+
+@keyframes bootAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bootExit {
+  0% { opacity: 1; transform: scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: scale(1.035); filter: blur(8px); }
+}
+
+@media (max-width: 600px) {
+  .bootScreen {
+    padding: 12px 13px;
+  }
+
+  .bootPanel {
+    padding: 18px 19px 15px;
+    border-radius: 14px;
+  }
+
+  .bootTopline,
+  .bootFooter {
+    font-size: 7px;
+    letter-spacing: 0.12em;
+  }
+
+  .bootTopline > span:last-child {
+    max-width: 95px;
+    text-align: right;
+  }
+
+  .bootTerminal {
+    margin-top: 24px;
+    padding: 12px 12px;
+    font-size: 8px;
+  }
+
+  .bootTerminal p {
+    gap: 7px;
+  }
+
+  .bootStatus {
+    margin-top: 17px;
+  }
+
+  .bootStatusText,
+  .bootCaption,
+  .bootEyebrow {
+    font-size: 7px;
+    letter-spacing: 0.14em;
+  }
+
+  .welcomeArea {
+    min-height: 0;
+    padding-top: 28px;
+  }
+
+  .welcomeArea > p:not(.bootEyebrow) {
+    font-size: 11px;
+  }
+
+  .bootCorner {
+    display: none;
+  }
+}
+
+@media (max-height: 800px) {
+  .bootPanel {
+    padding-block: 21px;
+  }
+
+  .bootTerminal {
+    margin-top: 22px;
+    padding-block: 11px;
+    line-height: 1.75;
+  }
+
+  .bootStatus {
+    margin-top: 17px;
+  }
+
+  .bootPercent {
+    font-size: clamp(42px, 7vw, 58px);
+  }
+
+  .bootProgressTrack {
+    margin-top: 11px;
+  }
+
+  .welcomeArea {
+    min-height: 0;
+    padding: 25px 0 12px;
+  }
+
+  .welcomeArea h1 {
+    font-size: clamp(40px, 7vw, 60px);
+  }
+
+  .welcomeArea > p:not(.bootEyebrow) {
+    margin-top: 10px;
+  }
+
+  .enterButton {
+    min-height: 43px;
+    margin-top: 14px;
+  }
+
+  .bootFooter {
+    padding-top: 12px;
+  }
+}
+
+@media (max-height: 560px) {
+  .bootScreen {
+    padding-block: 8px;
+  }
+
+  .bootPanel {
+    padding: 12px 19px;
+  }
+
+  .bootTerminal {
+    display: none;
+  }
+
+  .bootStatus {
+    margin-top: 12px;
+  }
+
+  .bootPercent {
+    margin-top: 4px;
+    font-size: 40px;
+  }
+
+  .bootProgressTrack {
+    margin-top: 7px;
+  }
+
+  .bootCaption {
+    margin-top: 5px;
+  }
+
+  .welcomeArea {
+    padding: 16px 0 9px;
+  }
+
+  .bootEyebrow {
+    margin-bottom: 8px;
+  }
+
+  .welcomeArea h1 {
+    font-size: 40px;
+  }
+
+  .welcomeArea > p:not(.bootEyebrow) {
+    margin-top: 6px;
+    font-size: 10px;
+  }
+
+  .enterButton {
+    min-height: 36px;
+    margin-top: 8px;
+  }
+
+  .bootFooter {
+    padding-top: 7px;
+  }
+
+  .bootCorner {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolioContent,
+  .enterButton {
+    transition-duration: 0.01ms;
+  }
+}
