@@ -1015,62 +1015,38 @@
   animation: kingGlowPulse 4.2s ease-in-out infinite;
 }
 
-.kingTurntable {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  animation: kingRotate 13s linear infinite;
-}
-
-.kingImage {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: screen;
-  filter: drop-shadow(0 0 18px rgba(255, 128, 55, 0.22)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.42));
-  animation: kingFloat 5s ease-in-out infinite;
-}
-
 .kingScene {
   position: absolute;
   inset: 0;
   overflow: visible;
   perspective: 900px;
-  filter: grayscale(1) drop-shadow(0 0 13px rgba(255, 128, 55, 0.2));
+  filter: drop-shadow(0 0 13px rgba(255, 128, 55, 0.2));
 }
 
-.kingFallback,
-.kingCanvas {
+.kingFallback {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.kingFallback {
-  z-index: 0;
   object-fit: contain;
   mix-blend-mode: screen;
-  filter: drop-shadow(0 0 18px rgba(255, 128, 55, 0.25)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.42));
-  transform-style: preserve-3d;
-  animation: kingRotate 18s linear infinite, kingFloat 5s ease-in-out infinite;
-  transition: opacity 500ms ease;
-}
-
-.kingCanvas {
   z-index: 1;
-  opacity: 0;
-  transition: opacity 600ms ease;
+  filter: sepia(0.82) saturate(1.55) hue-rotate(345deg) contrast(1.08) drop-shadow(0 0 20px rgba(255, 128, 55, 0.38));
+  transform-origin: center;
+  animation: particleSphereFloat 6s ease-in-out infinite, particleSphereShimmer 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-.kingScene[data-ready="true"] .kingFallback {
-  opacity: 0;
-  animation-play-state: paused;
-}
-
-.kingScene[data-ready="true"] .kingCanvas {
-  opacity: 1;
+.kingScene::after {
+  position: absolute;
+  z-index: 0;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 118, 54, 0.2), rgba(255, 118, 54, 0.07) 42%, transparent 72%);
+  filter: blur(22px);
+  content: "";
+  pointer-events: none;
+  animation: particleSphereHalo 4.4s ease-in-out infinite;
 }
 
 .skillsVisual {
@@ -1412,20 +1388,53 @@
 }
 
 .backgroundHeader {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: minmax(150px, 0.36fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 74px);
   margin-bottom: 63px;
 }
 
-.backgroundHeader .sectionTitle {
-  font-size: clamp(3.3rem, 6vw, 6rem);
+.backgroundVisual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 210px);
+  aspect-ratio: 1;
 }
 
-.backgroundHeader .darkEyebrow {
-  align-self: flex-start;
-  padding-top: 7px;
+.backgroundVisualGlow {
+  position: absolute;
+  z-index: -1;
+  inset: 21%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 125, 61, 0.3), rgba(255, 125, 61, 0.11) 44%, transparent 74%);
+  filter: blur(22px);
+  animation: paperPlaneGlow 4.2s ease-in-out infinite;
+}
+
+.backgroundPlane {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: grayscale(0.75) brightness(1.08) sepia(0.18) drop-shadow(0 0 16px rgba(255, 132, 70, 0.28));
+  transform-origin: center;
+  animation: paperPlaneDrift 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.backgroundHeading {
+  min-width: 0;
+}
+
+.backgroundHeader .sectionTitle {
+  font-size: clamp(2.8rem, 4.5vw, 4.8rem);
+}
+
+.backgroundHeading .darkEyebrow {
+  margin: 0 0 17px;
 }
 
 .backgroundGrid {
@@ -1658,19 +1667,34 @@
   50% { opacity: 1; transform: scale(1.08); }
 }
 
-@keyframes kingRotate {
-  from { transform: rotateY(0deg) rotateX(4deg); }
-  to { transform: rotateY(360deg) rotateX(4deg); }
+@keyframes particleSphereFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -11px, 0) scale(1.035); }
 }
 
-@keyframes kingFloat {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -9px; }
+@keyframes particleSphereShimmer {
+  0%, 100% { opacity: 0.84; }
+  50% { opacity: 1; }
+}
+
+@keyframes particleSphereHalo {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.12); }
 }
 
 @keyframes kingGlowPulse {
   0%, 100% { opacity: 0.64; transform: scale(0.9); }
   50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes paperPlaneDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg) scale(1); }
+  50% { transform: translate3d(0, -10px, 0) rotate(2deg) scale(1.035); }
+}
+
+@keyframes paperPlaneGlow {
+  0%, 100% { opacity: 0.58; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.12); }
 }
 
 @keyframes skillsObjectDrift {
@@ -2166,13 +2190,17 @@
   }
 
   .backgroundHeader {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 21px;
+    grid-template-columns: clamp(78px, 22vw, 110px) minmax(0, 1fr);
+    gap: 16px;
     margin-bottom: 40px;
   }
 
-  .backgroundHeader .darkEyebrow {
+  .backgroundHeader .sectionTitle {
+    font-size: clamp(1.95rem, 7.8vw, 2.8rem);
+  }
+
+  .backgroundHeading .darkEyebrow {
+    margin-bottom: 11px;
     padding-top: 0;
   }
 
@@ -2265,6 +2293,15 @@
 
   .heroPortrait {
     width: min(67vw, 254px, 36svh);
+  }
+
+  .backgroundHeader {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .backgroundHeader .sectionTitle {
+    font-size: clamp(1.75rem, 8.2vw, 2.2rem);
   }
 
   .processVisual {

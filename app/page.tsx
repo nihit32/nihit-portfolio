@@ -2,7 +2,7 @@ import Image from "next/image";
 import { AnimatedHeadline } from "@/components/animated-headline";
 import { Navigation } from "@/components/navigation";
 import { PortraitMotion } from "@/components/portrait-motion";
-import { KingScene } from "@/components/king-scene";
+import { ParticleSphere } from "@/components/particle-sphere";
 import { credentials, processSteps, profile, projects, skillGroups, socialLinks } from "@/data/portfolio";
 import styles from "./home.module.scss";
 
@@ -215,7 +215,7 @@ export default function HomePage() {
               </div>
               <div className={styles.processVisual} aria-hidden="true">
                 <span className={styles.kingGlow} />
-                <KingScene fallbackSrc="/images/glass-king-orbit.png" />
+                <ParticleSphere src="/images/particle-sphere.png" />
               </div>
             </div>
 
@@ -329,11 +329,25 @@ export default function HomePage() {
         <section className={styles.backgroundSection} aria-labelledby="background-heading">
           <div className={styles.sectionShell}>
             <div className={styles.backgroundHeader}>
-              <p className={styles.darkEyebrow}>06 / BACKGROUND</p>
-              <h2 id="background-heading" className={styles.sectionTitle}>
-                Learning with<br />
-                <em>intention.</em>
-              </h2>
+              <div className={styles.backgroundVisual} aria-hidden="true">
+                <span className={styles.backgroundVisualGlow} />
+                <Image
+                  src="/images/chrome-paper-plane.png"
+                  alt=""
+                  width={600}
+                  height={600}
+                  sizes="(max-width: 620px) 26vw, 210px"
+                  unoptimized
+                  className={styles.backgroundPlane}
+                />
+              </div>
+              <div className={styles.backgroundHeading}>
+                <p className={styles.darkEyebrow}>06 / BACKGROUND</p>
+                <h2 id="background-heading" className={styles.sectionTitle}>
+                  Learning with<br />
+                  <em>intention.</em>
+                </h2>
+              </div>
             </div>
             <div className={styles.backgroundGrid}>
               <article className={styles.backgroundBlock} data-scroll-reveal>
